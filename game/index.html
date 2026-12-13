@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — a turn-based tactics game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title">⚔ EMBERFALL TACTICS</div>
+    <div id="phaseBanner">PLAYER PHASE</div>
+    <div id="turnInfo">Map 1 · Turn 1</div>
+    <div id="topButtons">
+      <button id="helpBtn" type="button">? Help</button>
+      <button id="soundBtn" type="button">🔊 Sound</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="board" width="768" height="576"></canvas>
+    <aside id="panel">
+      <section id="unitCard">
+        <h2 id="unitName">Select a unit</h2>
+        <div id="unitClass" class="muted">Click a blue unit, or press Tab</div>
+        <div id="hpRow"><span id="hpText"></span><div id="hpBarOuter"><div id="hpBarInner"></div></div></div>
+        <table id="statTable"></table>
+        <div id="terrainInfo" class="muted"></div>
+      </section>
+      <section id="forecast" class="hidden">
+        <h3>⚔ Attack forecast</h3>
+        <div id="forecastBody"></div>
+        <div class="row">
+          <button id="confirmAttack" type="button">Attack!</button>
+          <button id="cancelAttack" type="button">Back</button>
+        </div>
+      </section>
+      <section id="actions">
+        <button id="waitBtn" type="button" disabled>Wait (unit done)</button>
+        <button id="undoBtn" type="button" disabled>Undo move</button>
+        <button id="endTurnBtn" type="button">End turn ▸</button>
+      </section>
+      <section id="turnOrder">
+        <h3>Turn order</h3>
+        <ol id="orderList"></ol>
+      </section>
+      <section id="logBox">
+        <h3>Battle log</h3>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+  <footer id="hint">Click unit → blue tiles = move · red tiles = attack range · hover an enemy in range for the forecast · Tab next unit · E end turn · Esc cancel</footer>
+</div>
+
+<div id="overlay">
+  <div id="overlayCard">
+    <h1 id="overlayTitle">⚔ EMBERFALL TACTICS</h1>
+    <p id="overlayText"></p>
+    <div id="overlayHelp">
+      <p><b>Goal:</b> defeat every enemy on both maps. If Captain Rowan falls, the battle is lost.</p>
+      <p><b>Your turn:</b> click a blue unit — blue tiles show where it can move, red tiles its attack range.
+      Click a tile to move, then click an enemy in range to see the damage forecast before you commit.
+      Each unit acts once per turn; press <b>End turn</b> when all have acted and the enemy phase begins.</p>
+      <p><b>Terrain matters:</b> forests cost 2 movement and grant +20 evasion and +1 defense;
+      hills grant +15 evasion and +1 defense; rivers block everyone except the pegasus rider;
+      forts heal 3 HP each turn and grant +2 defense. Archers strike from 2–3 tiles and cannot counter up close;
+      mages pierce half of a target's defense; the cleric heals an adjacent ally instead of attacking.</p>
+      <p><b>Keys:</b> arrows/WASD move the cursor · Enter select/confirm · Tab next unit · E end turn · Esc cancel · H help · M mute</p>
+    </div>
+    <button id="overlayBtn" type="button">▶ Start battle</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
